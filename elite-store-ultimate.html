@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Store - Premium Software at Wholesale Prices</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cream': '#F5F1E8',
+                        'cream-dark': '#EAE4D7',
+                        'cream-darker': '#DDD6C8',
+                        'emerald': '#0F766E',
+                        'emerald-dark': '#065F46',
+                        'emerald-light': '#14B8A6',
+                        'warning': '#FFC107',
+                        'warning-dark': '#FFA000',
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'sans': ['DM Sans', 'sans-serif'],
+                        'mono': ['Space Grotesk', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #F5F1E8;
+            overflow-x: hidden;
+            font-family: 'DM Sans', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Liquid Metal Background Effect */
+        .liquid-metal-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, 
+                #0F766E 0%, 
+                #14B8A6 25%, 
+                #0F766E 50%, 
+                #065F46 75%, 
+                #0F766E 100%);
+            background-size: 400% 400%;
+            animation: liquidMetalFlow 15s ease infinite;
+        }
+        
+        @keyframes liquidMetalFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .liquid-metal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(20, 184, 166, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(15, 118, 110, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 193, 7, 0.2) 0%, transparent 40%);
+            animation: liquidMetalPulse 10s ease-in-out infinite;
+        }
+        
+        @keyframes liquidMetalPulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                opacity: 0.6;
+                transform: scale(1.1) rotate(5deg);
+            }
+        }
+        
+        /* Google Gemini SVG Effect */
+        .gemini-svg-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            max-width: 1200px;
+            height: 400px;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+        
+        .gemini-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawPath 3s ease-out forwards;
+        }
+        
+        .gemini-path-1 { animation-delay: 0s; }
+        .gemini-path-2 { animation-delay: 0.3s; }
+        .gemini-path-3 { animation-delay: 0.6s; }
+        .gemini-path-4 { animation-delay: 0.9s; }
+        .gemini-path-5 { animation-delay: 1.2s; }
+        
+        @keyframes drawPath {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+        
+        /* Animated gradient text */
+        .gradient-title {
+            background: linear-gradient(135deg, #F5F1E8 0%, #ffffff 50%, #F5F1E8 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleShine 3s linear infinite;
+        }
+        
+        @keyframes titleShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        /* Glass nav */
+        .glass-nav {
+            background: rgba(245, 241, 232, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(15, 118, 110, 0.15);
+        }
+        
+        /* Menu link animation */
+        .menu-link {
+            position: relative;
+            padding-bottom: 2px;
+            transition: color 0.3s ease;
+        }
+        
+        .menu-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #0F766E;
+            transition: width 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .menu-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Button shimmer */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .btn-shimmer:hover::before {
+            left: 100%;
+        }
+        
+        /* Premium card with GLOWING EFFECT */
+        .premium-card {
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1px solid rgba(15, 118, 110, 0.1);
+            background: white;
+        }
+        
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(
+                var(--glow-angle, 45deg),
+                transparent 0%,
+                rgba(15, 118, 110, 0.4) 25%,
+                rgba(20, 184, 166, 0.6) 50%,
+                rgba(15, 118, 110, 0.4) 75%,
+                transparent 100%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+        
+        .premium-card:hover::before {
+            opacity: 1;
+            animation: rotateGlow 3s linear infinite;
+        }
+        
+        @keyframes rotateGlow {
+            0% {
+                --glow-angle: 0deg;
+            }
+            100% {
+                --glow-angle: 360deg;
+            }
+        }
+        
+        .premium-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(15, 118, 110, 0.2);
+            border-color: rgba(15, 118, 110, 0.3);
+        }
+        
+        /* Animated gradient border */
+        @property --glow-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+        
+        /* DisplayCards Style - Stacked Card Effect */
+        .display-card {
+            position: relative;
+            height: 280px;
+            width: 380px;
+            transform: skewY(-4deg);
+            background: white;
+            border: 2px solid rgba(15, 118, 110, 0.15);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 8px 32px rgba(15, 118, 110, 0.1);
+        }
+        
+        .display-card::after {
+            content: '';
+            position: absolute;
+            right: -4px;
+            top: -5%;
+            height: 110%;
+            width: 320px;
+            background: linear-gradient(to left, #F5F1E8 0%, transparent 100%);
+            pointer-events: none;
+        }
+        
+        .display-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(245, 241, 232, 0.5);
+            border-radius: 18px;
+            transition: opacity 0.7s;
+            pointer-events: none;
+        }
+        
+        .display-card:hover {
+            border-color: rgba(15, 118, 110, 0.3);
+            background: white;
+        }
+        
+        .display-card:hover::before {
+            opacity: 0;
+        }
+        
+        /* Card 1 - Top card */
+        .card-1 {
+            grid-area: stack;
+            z-index: 3;
+            filter: grayscale(100%);
+        }
+        
+        .card-1:hover {
+            transform: skewY(-4deg) translateY(-40px);
+            filter: grayscale(0%);
+            z-index: 10;
+        }
+        
+        /* Card 2 - Middle card */
+        .card-2 {
+            grid-area: stack;
+            transform: skewY(-4deg) translateX(64px) translateY(40px);
+            z-index: 2;
+            filter: grayscale(100%);
+        }
+        
+        .card-2:hover {
+            transform: skewY(-4deg) translateX(64px) translateY(-4px);
+            filter: grayscale(0%);
+            z-index: 10;
+        }
+        
+        /* Card 3 - Bottom card */
+        .card-3 {
+            grid-area: stack;
+            transform: skewY(-4deg) translateX(128px) translateY(80px);
+            z-index: 1;
+            filter: grayscale(80%);
+        }
+        
+        .card-3:hover {
+            transform: skewY(-4deg) translateX(128px) translateY(40px);
+            filter: grayscale(0%);
+            z-index: 10;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-areas: 'stack';
+            place-items: center;
+            min-height: 500px;
+            opacity: 1;
+            animation: fadeIn 0.7s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Card content */
+        .card-content {
+            transform: skewY(4deg);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0F766E, #14B8A6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #0F766E;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .card-description {
+            font-size: 18px;
+            color: #065F46;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        
+        .card-date {
+            font-size: 14px;
+            color: rgba(6, 95, 70, 0.6);
+            font-family: 'Space Grotesk', monospace;
+        }
+        
+        /* Floating Verified Badge Animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+            50% {
+                transform: translateY(-5px) rotate(-2deg);
+            }
+            75% {
+                transform: translateY(-15px) rotate(1deg);
+            }
+        }
+        
+        .floating-badge {
+            animation: float 4s ease-in-out infinite;
+            will-change: transform;
+        }
+        
+        /* Pulse glow for trust badges */
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(15, 118, 110, 0);
+            }
+        }
+        
+        .pulse-badge {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        /* Gradient text animation */
+        @keyframes gradient-shift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #0F766E, #14B8A6, #0F766E);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s linear infinite;
+        }
+        
+        /* Shimmer effect for premium cards */
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+        
+        .card-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 100%
+            );
+            background-size: 1000px 100%;
+            animation: shimmer 3s infinite;
+            pointer-events: none;
+        }
+        
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Blob animation */
+        .blob {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: blob-morph 8s ease-in-out infinite;
+        }
+        
+        @keyframes blob-morph {
+            0%, 100% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+            50% {
+                border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+            }
+        }
+        
+        /* Ribbon styling */
+        .ribbon-container {
+            position: relative;
+            height: 120px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .ribbon-thin {
+            position: absolute;
+            left: -20%;
+            width: 140%;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        
+        .ribbon-left {
+            transform: rotate(-20deg);
+            transform-origin: center;
+            top: 50%;
+            margin-top: -25px;
+            background: #FFC107;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+        }
+        
+        .ribbon-right {
+            transform: rotate(25deg);
+            transform-origin: center;
+            top: 50%;
+            margin-top: -25px;
+            background: #FFA000;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            z-index: 1;
+        }
+        
+        /* Infinite scroll */
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        .infinite-scroll {
+            display: inline-flex;
+            animation: scroll-left 20s linear infinite;
+            will-change: transform;
+        }
+        
+        /* 60fps scroll cards */
+        .scroll-cards-container {
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .scroll-cards {
+            display: flex;
+            gap: 2rem;
+            will-change: transform;
+            transition: none;
+        }
+        
+        /* Noise texture */
+        .noise-overlay::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' /%3E%3C/svg%3E");
+        }
+
+        /* Product grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            animation: bounce-x 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce-x {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(10px);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .display-card {
+                width: 90%;
+                max-width: 340px;
+            }
+            
+            .card-2 {
+                transform: skewY(-4deg) translateX(32px) translateY(30px);
+            }
+            
+            .card-3 {
+                transform: skewY(-4deg) translateX(64px) translateY(60px);
+            }
+            
+            .cards-container {
+                min-height: 450px;
+            }
+            
+            .gemini-svg-container {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body class="noise-overlay">
+    
+    <!-- Liquid Metal Background -->
+    <div class="liquid-metal-bg"></div>
+    <div class="liquid-metal-overlay"></div>
+    
+    <!-- Premium Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-emerald rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-cream" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display text-2xl font-bold text-emerald-dark">Elite Store</span>
+                </div>
+                
+                <nav class="hidden md:flex items-center gap-10">
+                    <a href="#products" class="menu-link text-emerald-dark/80 hover:text-emerald font-medium text-sm tracking-wide">Products</a>
+                    <a href="#reviews" class="menu-link text-emerald-dark/80 hover:text-emerald font-medium text-sm tracking-wide">Reviews</a>
+                    <a href="#how" class="menu-link text-emerald-dark/80 hover:text-emerald font-medium text-sm tracking-wide">How it Works</a>
+                    <a href="https://t.me/Elite_Store_69" target="_blank" class="menu-link text-emerald-dark/80 hover:text-emerald font-medium text-sm tracking-wide">Contact</a>
+                </nav>
+                
+                <a href="https://t.me/Elite_Store_69" target="_blank" class="bg-emerald text-cream px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-emerald-dark transition-all btn-shimmer">
+                    Shop Now
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section with Gemini Effect -->
+    <section class="min-h-screen pt-32 pb-16 px-6 lg:px-12 relative overflow-hidden">
+        <!-- Google Gemini SVG Effect -->
+        <div class="gemini-svg-container">
+            <svg width="100%" height="100%" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                <path class="gemini-path gemini-path-1" d="M0 300 Q300 250, 600 300 T1200 300" stroke="#FFB7C5" stroke-width="3" fill="none" />
+                <path class="gemini-path gemini-path-2" d="M0 250 Q300 200, 600 250 T1200 250" stroke="#FFDDB7" stroke-width="3" fill="none" />
+                <path class="gemini-path gemini-path-3" d="M0 200 Q300 150, 600 200 T1200 200" stroke="#B1C5FF" stroke-width="3" fill="none" />
+                <path class="gemini-path gemini-path-4" d="M0 150 Q300 100, 600 150 T1200 150" stroke="#4FABFF" stroke-width="3" fill="none" />
+                <path class="gemini-path gemini-path-5" d="M0 100 Q300 50, 600 100 T1200 100" stroke="#076EFF" stroke-width="3" fill="none" />
+            </svg>
+        </div>
+        
+        <div class="absolute top-20 right-10 w-96 h-96 bg-emerald/5 blob"></div>
+        <div class="absolute bottom-20 left-10 w-80 h-80 bg-warning/10 blob" style="animation-delay: -4s;"></div>
+        
+        <!-- Floating Verified Badge -->
+        <div class="absolute top-40 right-20 hidden lg:block floating-badge">
+            <div class="bg-white rounded-2xl p-4 shadow-2xl border-2 border-emerald/20">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-emerald rounded-full flex items-center justify-center pulse-badge">
+                        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-emerald-dark text-sm">100% Verified</div>
+                        <div class="text-emerald-dark/60 text-xs font-mono">Trusted Store</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="mb-12 reveal max-w-5xl">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full mb-6 border border-white/30">
+                    <span class="w-2 h-2 bg-emerald-light rounded-full animate-pulse"></span>
+                    <span class="text-white font-mono text-sm font-medium">✨ Next Generation Premium Store</span>
+                </div>
+                <h1 class="font-display text-6xl lg:text-8xl font-bold gradient-title leading-[0.9] mb-8">
+                    Elite Store
+                </h1>
+                <h2 class="text-3xl lg:text-4xl font-display font-semibold text-white mb-6">
+                    Premium Software Subscriptions at <span class="italic">Unbeatable</span> Prices
+                </h2>
+                <p class="text-xl lg:text-2xl text-white/90 max-w-3xl leading-relaxed font-sans mb-8">
+                    Your trusted marketplace for premium software subscriptions. We provide authentic accounts for ChatGPT, LinkedIn Premium, Adobe, Coursera, and 50+ more tools at prices up to 70% lower than retail.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#products" class="bg-white text-emerald-dark px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/90 transition-all btn-shimmer inline-block shadow-2xl">
+                        Browse Products →
+                    </a>
+                    <a href="https://t.me/Elite_Store_69" target="_blank" class="bg-white/10 backdrop-blur-md border-2 border-white/30 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/20 transition-all inline-flex items-center gap-2">
+                        💬 Chat on Telegram
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Featured Deals Scroll -->
+            <div class="mt-16 reveal" style="transition-delay: 0.2s;">
+                <h3 class="font-display text-2xl font-bold text-white mb-6">🔥 Featured Deals</h3>
+                <div class="scroll-cards-container" id="heroScrollContainer">
+                    <div class="scroll-cards" id="heroScrollCards">
+                        <!-- ChatGPT -->
+                        <div class="flex-shrink-0 w-72 bg-white rounded-3xl p-6 premium-card relative">
+                            <div class="absolute -top-3 -right-3 bg-warning text-emerald-dark px-4 py-1.5 rounded-full font-bold text-xs z-10">
+                                70% OFF
+                            </div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-xl font-display font-bold text-emerald-dark mb-1">ChatGPT Plus</h3>
+                                    <p class="text-emerald-dark/60 font-mono text-xs">1 Month Access</p>
+                                </div>
+                                <div class="w-12 h-12 bg-gradient-to-br from-emerald to-emerald-light rounded-xl flex items-center justify-center text-xl shadow">
+                                    🤖
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <div class="flex items-baseline gap-2 mb-2">
+                                    <span class="text-4xl font-display font-bold text-emerald">$6</span>
+                                    <span class="text-lg text-emerald-dark/40 font-mono line-through">$20</span>
+                                </div>
+                                <div class="text-emerald-dark/60 font-mono text-xs">/month</div>
+                            </div>
+                            <a href="https://t.me/Elite_Store_69" target="_blank" class="block w-full bg-emerald/10 text-emerald py-3 rounded-full font-semibold text-sm hover:bg-emerald hover:text-cream transition-all text-center">
+                                Buy Now
+                            </a>
+                        </div>
+
+                        <!-- LinkedIn -->
+                        <div class="flex-shrink-0 w-72 bg-white rounded-3xl p-6 premium-card relative">
+                            <div class="absolute -top-3 -right-3 bg-warning text-emerald-dark px-4 py-1.5 rounded-full font-bold text-xs z-10">
+                                75% OFF
+                            </div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-xl font-display font-bold text-emerald-dark mb-1">LinkedIn Career</h3>
+                                    <p class="text-emerald-dark/60 font-mono text-xs">3 Month Access</p>
+                                </div>
+                                <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center text-xl shadow">
+                                    💼
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <div class="flex items-baseline gap-2 mb-2">
+                                    <span class="text-4xl font-display font-bold text-emerald">$15</span>
+                                    <span class="text-lg text-emerald-dark/40 font-mono line-through">$60</span>
+                                </div>
+                                <div class="text-emerald-dark/60 font-mono text-xs">/3 months</div>
+                            </div>
+                            <a href="https://t.me/Elite_Store_69" target="_blank" class="block w-full bg-emerald/10 text-emerald py-3 rounded-full font-semibold text-sm hover:bg-emerald hover:text-cream transition-all text-center">
+                                Buy Now
+                            </a>
+                        </div>
+
+                        <!-- Coursera -->
+                        <div class="flex-shrink-0 w-72 bg-white rounded-3xl p-6 premium-card relative">
+                            <div class="absolute -top-3 -right-3 bg-warning text-emerald-dark px-4 py-1.5 rounded-full font-bold text-xs z-10">
+                                85% OFF
+                            </div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-xl font-display font-bold text-emerald-dark mb-1">Coursera Plus</h3>
+                                    <p class="text-emerald-dark/60 font-mono text-xs">1 Year Subscription</p>
+                                </div>
+                                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center text-xl shadow">
+                                    📚
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <div class="flex items-baseline gap-2 mb-2">
+                                    <span class="text-4xl font-display font-bold text-emerald">$89</span>
+                                    <span class="text-lg text-emerald-dark/40 font-mono line-through">$599</span>
+                                </div>
+                                <div class="text-emerald-dark/60 font-mono text-xs">/year</div>
+                            </div>
+                            <a href="https://t.me/Elite_Store_69" target="_blank" class="block w-full bg-emerald/10 text-emerald py-3 rounded-full font-semibold text-sm hover:bg-emerald hover:text-cream transition-all text-center">
+                                Buy Now
+                            </a>
+                        </div>
+
+                        <!-- Adobe -->
+                        <div class="flex-shrink-0 w-72 bg-white rounded-3xl p-6 premium-card relative">
+                            <div class="absolute -top-3 -right-3 bg-warning text-emerald-dark px-4 py-1.5 rounded-full font-bold text-xs z-10">
+                                80% OFF
+                            </div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-xl font-display font-bold text-emerald-dark mb-1">Adobe Cloud</h3>
+                                    <p class="text-emerald-dark/60 font-mono text-xs">Creative Suite</p>
+                                </div>
+                                <div class="w-12 h-12 bg-gradient-to-br from-red-600 to-red-800 rounded-xl flex items-center justify-center text-xl shadow">
+                                    🎨
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <div class="flex items-baseline gap-2 mb-2">
+                                    <span class="text-4xl font-display font-bold text-emerald">$12</span>
+                                    <span class="text-lg text-emerald-dark/40 font-mono line-through">$60</span>
+                                </div>
+                                <div class="text-emerald-dark/60 font-mono text-xs">/month</div>
+                            </div>
+                            <a href="https://t.me/Elite_Store_69" target="_blank" class="block w-full bg-emerald/10 text-emerald py-3 rounded-full font-semibold text-sm hover:bg-emerald hover:text-cream transition-all text-center">
+                                Buy Now
+                            </a>
+                        </div>
+
+                        <!-- Canva Pro -->
+                        <div class="flex-shrink-0 w-72 bg-white rounded-3xl p-6 premium-card relative">
+                            <div class="absolute -top-3 -right-3 bg-warning text-emerald-dark px-4 py-1.5 rounded-full font-bold text-xs z-10">
+                                75% OFF
+                            </div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-xl font-display font-bold text-emerald-dark mb-1">Canva Pro</h3>
+                                    <p class="text-emerald-dark/60 font-mono text-xs">1 Year Access</p>
+                                </div>
+                                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center text-xl shadow">
+                                    ✨
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <div class="flex items-baseline gap-2 mb-2">
+                                    <span class="text-4xl font-display font-bold text-emerald">$30</span>
+                                    <span class="text-lg text-emerald-dark/40 font-mono line-through">$120</span>
+                                </div>
+                                <div class="text-emerald-dark/60 font-mono text-xs">/year</div>
+                            </div>
+                            <a href="https://t.me/Elite_Store_69" target="_blank" class="block w-full bg-emerald/10 text-emerald py-3 rounded-full font-semibold text-sm hover:bg-emerald hover:text-cream transition-all text-center">
+                                Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Why Choose Us Ribbons -->
+    <section class="py-16 px-6 lg:px-12 bg-cream-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="ribbon-container">
+                <div class="ribbon-thin ribbon-left">
+                    <div class="infinite-scroll">
+                        <span class="font-display font-bold text-emerald-dark text-xl px-8">✨ Instant Delivery</span>
+                        <span class="font-display font-bold text-emerald-dark text-xl px-8">💎 100% Authentic</span>
+                        <span class="font-display font-bold text-emerald-dark text-xl px-8">🔒 Secure Payment</span>
+                        <span class="font-display font-bold text-emerald-dark text-xl px-8">⚡ 24/7 Support</span>
+                        <span class="font-display font-bold text-emerald-dark text-xl px-8">✨ Instant Delivery</span>
+                        <span class="font-display font-bold text-emerald-dark text-xl px-8">💎 100% Authentic</span>
+                    </div>
+                </div>
+                <div class="ribbon-thin ribbon-right">
+                    <div class="infinite-scroll" style="animation-duration: 25s;">
+                        <span class="font-mono font-semibold text-cream text-lg px-8">🚀 Fast Activation</span>
+                        <span class="font-mono font-semibold text-cream text-lg px-8">💰 Best Prices</span>
+                        <span class="font-mono font-semibold text-cream text-lg px-8">⭐ 1000+ Happy Customers</span>
+                        <span class="font-mono font-semibold text-cream text-lg px-8">🎁 Special Deals</span>
+                        <span class="font-mono font-semibold text-cream text-lg px-8">🚀 Fast Activation</span>
+                        <span class="font-mono font-semibold text-cream text-lg px-8">💰 Best Prices</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Customer Reviews with DisplayCards Style -->
+    <section class="py-24 px-6 lg:px-12 bg-cream" id="reviews">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-display text-5xl lg:text-6xl font-bold text-emerald-dark text-center mb-4 reveal">
+                What Customers Say
+            </h2>
+            <p class="text-emerald-dark/60 font-mono text-center mb-16 reveal" style="transition-delay: 0.1s;">
+                Real reviews from satisfied customers 🌟
+            </p>
+            
+            <!-- DisplayCards Style Reviews -->
+            <div class="cards-container reveal" style="transition-delay: 0.2s;">
+                <!-- Card 1 - ChatGPT Plus Delivered -->
+                <div class="display-card card-1">
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                ✅
+                            </div>
+                            <div>
+                                <h3 class="card-title">ChatGPT Plus</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            ChatGPT Plus one month sold by Elite Store ✓<br>
+                            Credentials delivered instantly. Amazing service!
+                        </p>
+                        <p class="card-date">Verified Customer • Today</p>
+                    </div>
+                </div>
+                
+                <!-- Card 2 - Coursera Subscription -->
+                <div class="display-card card-2">
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                📚
+                            </div>
+                            <div>
+                                <h3 class="card-title">Coursera Plus</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            Order confirmed! Thank you for purchasing Coursera (1 Year Subscription). Genuine premium tools at best prices.
+                        </p>
+                        <p class="card-date">Verified Purchase • 2 days ago</p>
+                    </div>
+                </div>
+                
+                <!-- Card 3 - Activation Success -->
+                <div class="display-card card-3">
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                ⚡
+                            </div>
+                            <div>
+                                <h3 class="card-title">Verified Store</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            ✨ Activation completed successfully by Elite Store!<br>
+                            Good price, trusted service. Highly recommended! 👍
+                        </p>
+                        <p class="card-date">Happy Customer • Just now</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trust Stats Below Reviews -->
+            <div class="grid md:grid-cols-3 gap-8 mt-24">
+                <div class="text-center reveal bg-white rounded-3xl p-8 premium-card card-shimmer" style="transition-delay: 0.4s;">
+                    <div class="text-5xl mb-3">⚡</div>
+                    <div class="text-4xl font-display font-bold gradient-text mb-2">Instant</div>
+                    <div class="text-emerald-dark/70 font-sans">Delivery within minutes</div>
+                </div>
+                
+                <div class="text-center reveal bg-white rounded-3xl p-8 premium-card card-shimmer" style="transition-delay: 0.5s;">
+                    <div class="text-5xl mb-3">✅</div>
+                    <div class="text-4xl font-display font-bold gradient-text mb-2">100%</div>
+                    <div class="text-emerald-dark/70 font-sans">Authentic accounts</div>
+                </div>
+                
+                <div class="text-center reveal bg-white rounded-3xl p-8 premium-card card-shimmer" style="transition-delay: 0.6s;">
+                    <div class="text-5xl mb-3">💬</div>
+                    <div class="text-4xl font-display font-bold gradient-text mb-2">24/7</div>
+                    <div class="text-emerald-dark/70 font-sans">Customer support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- All Products Section -->
+    <section class="py-24 px-6 lg:px-12 bg-cream-dark" id="products">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 text-center">
+                <h2 class="font-display text-5xl lg:text-6xl font-bold text-emerald-dark mb-4 reveal">
+                    Available Products
+                </h2>
+                <p class="text-emerald-dark/60 font-mono text-lg reveal" style="transition-delay: 0.1s;">
+                    All subscriptions with instant delivery & lifetime support
+                </p>
+            </div>
+            
+            <div class="product-grid">
+                <!-- ChatGPT Plus -->
+                <div class="premium-card rounded-3xl p-6 reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-emerald to-emerald-light rounded-xl flex items-center justify-center text-2xl">🤖</div>
+                        <span class="bg-warning/20 text-warning-dark px-3 py-1 rounded-full text-xs font-bold">70% OFF</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-emerald-dark mb-2">ChatGPT Plus</h3>
+                    <p class="text-emerald-dark/60 text-sm mb-4">1 Month Access</p>
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <span class="text-3xl font-display font-bold text-emerald">$6</span>
+                        <span class="text-sm text-emerald-dark/40 line-through">$20</span>
+                    </div>
+                    <a href="https://t.me/Elite_Store_69" target="_blank" class="block w-full bg-emerald text-cream py-3 rounded-full font-semibold hover:bg-emerald-dark transition-all text-center">
+                        Buy Now
+                    </a>
+                </div>
+
+                <!-- LinkedIn Career -->
+                <div class="premium-card rounded-3xl p-6 reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-2xl">💼</div>
+                        <span class="bg-warning/20 text-warning-dark px-3 py-1 rounded-full text-xs font-bold">75% OFF</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-emerald-dark mb-2">LinkedIn Career 3 Month</h3>
+                    <p class="text-emerald-dark/60 text-sm mb-4">Premium Career access</p>
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <span class="text-3xl font-display font-bold text-emerald">$15</span>
+                        <span class="text-sm text-emerald-dark/40 line-through">$60</span>
+                    </div>
+                    <a href="https://t.me/Elite_Store_69" target="_blank" class="block w-full bg-emerald text-cream py-3 rounded-full font-semibold hover:bg-emerald-dark transition-all text-center">
+                        Buy Now
+                    </a>
+                </div>
+
+                <!-- Coursera Plus -->
+                <div class="premium-card rounded-3xl p-6 reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center text-2xl">📚</div>
+                        <span class="bg-warning/20 text-warning-dark px-3 py-1 rounded-full text-xs font-bold">85% OFF</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-emerald-dark mb-2">Coursera Plus 1 Year</h3>
+                    <p class="text-emerald-dark/60 text-sm mb-4">Full course access</p>
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <span class="text-3xl font-display font-bold text-emerald">$89</span>
+                        <span class="text-sm text-emerald-dark/40 line-through">$599</span>
+                    </div>
+                    <a href="https://t.me/Elite_Store_69" target="_blank" class="block w-full bg-emerald text-cream py-3 rounded-full font-semibold hover:bg-emerald-dark transition-all text-center">
+                        Buy Now
+                    </a>
+                </div>
+
+                <!-- Adobe Creative Cloud -->
+                <div class="premium-card rounded-3xl p-6 reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center text-2xl">🎨</div>
+                        <span class="bg-warning/20 text-warning-dark px-3 py-1 rounded-full text-xs font-bold">80% OFF</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-emerald-dark mb-2">Adobe Creative Cloud</h3>
+                    <p class="text-emerald-dark/60 text-sm mb-4">All apps included</p>
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <span class="text-3xl font-display font-bold text-emerald">$12</span>
+                        <span class="text-sm text-emerald-dark/40 line-through">$60</span>
+                    </div>
+                    <a href="https://t.me/Elite_Store_69" target="_blank" class="block w-full bg-emerald text-cream py-3 rounded-full font-semibold hover:bg-emerald-dark transition-all text-center">
+                        Buy Now
+                    </a>
+                </div>
+
+                <!-- Canva Pro -->
+                <div class="premium-card rounded-3xl p-6 reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center text-2xl">✨</div>
+                        <span class="bg-warning/20 text-warning-dark px-3 py-1 rounded-full text-xs font-bold">75% OFF</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-emerald-dark mb-2">Canva Pro 1 Year</h3>
+                    <p class="text-emerald-dark/60 text-sm mb-4">Premium design tools</p>
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <span class="text-3xl font-display font-bold text-emerald">$30</span>
+                        <span class="text-sm text-emerald-dark/40 line-through">$120</span>
+                    </div>
+                    <a href="https://t.me/Elite_Store_69" target="_blank" class="block w-full bg-emerald text-cream py-3 rounded-full font-semibold hover:bg-emerald-dark transition-all text-center">
+                        Buy Now
+                    </a>
+                </div>
+
+                <!-- Google Gemini -->
+                <div class="premium-card rounded-3xl p-6 reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-600 rounded-xl flex items-center justify-center text-2xl">🔮</div>
+                        <span class="bg-warning/20 text-warning-dark px-3 py-1 rounded-full text-xs font-bold">65% OFF</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-emerald-dark mb-2">Google Gemini Advanced</h3>
+                    <p class="text-emerald-dark/60 text-sm mb-4">1 Month Premium</p>
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <span class="text-3xl font-display font-bold text-emerald">$7</span>
+                        <span class="text-sm text-emerald-dark/40 line-through">$20</span>
+                    </div>
+                    <a href="https://t.me/Elite_Store_69" target="_blank" class="block w-full bg-emerald text-cream py-3 rounded-full font-semibold hover:bg-emerald-dark transition-all text-center">
+                        Buy Now
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center bg-white rounded-3xl p-8 reveal">
+                <p class="text-emerald-dark/60 font-mono text-lg mb-2">
+                    More products available! 🟢
+                </p>
+                <p class="text-emerald font-semibold">
+                    <a href="https://t.me/Elite_Store_69" target="_blank" class="hover:underline">DM us for custom requests 💬</a>
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works -->
+    <section class="py-24 px-6 lg:px-12" id="how">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-display text-5xl lg:text-6xl font-bold text-emerald-dark text-center mb-20 reveal">
+                How It Works
+            </h2>
+            
+            <div class="grid lg:grid-cols-3 gap-16">
+                <div class="text-center reveal" style="transition-delay: 0.1s;">
+                    <div class="w-20 h-20 bg-emerald rounded-2xl flex items-center justify-center text-cream text-3xl font-display font-bold mb-6 mx-auto shadow-lg">
+                        01
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-emerald-dark mb-4">Choose Product</h3>
+                    <p class="text-emerald-dark/70 font-sans leading-relaxed">
+                        Browse our catalog and select what you need. All in stock.
+                    </p>
+                </div>
+                
+                <div class="text-center reveal" style="transition-delay: 0.2s;">
+                    <div class="w-20 h-20 bg-emerald rounded-2xl flex items-center justify-center text-cream text-3xl font-display font-bold mb-6 mx-auto shadow-lg">
+                        02
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-emerald-dark mb-4">Contact Us</h3>
+                    <p class="text-emerald-dark/70 font-sans leading-relaxed">
+                        DM us on Telegram. We respond instantly with secure payment options.
+                    </p>
+                </div>
+                
+                <div class="text-center reveal" style="transition-delay: 0.3s;">
+                    <div class="w-20 h-20 bg-emerald rounded-2xl flex items-center justify-center text-cream text-3xl font-display font-bold mb-6 mx-auto shadow-lg">
+                        03
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-emerald-dark mb-4">Get Access</h3>
+                    <p class="text-emerald-dark/70 font-sans leading-relaxed">
+                        Receive credentials immediately. Start using premium tools right away.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Final CTA -->
+    <section class="py-32 px-6 lg:px-12 bg-emerald relative overflow-hidden" id="contact">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-96 h-96 bg-cream rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-warning rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="font-display text-5xl lg:text-7xl font-bold text-cream mb-6 reveal">
+                Ready to Save Money?
+            </h2>
+            <p class="text-xl text-cream/80 mb-12 font-sans leading-relaxed reveal" style="transition-delay: 0.1s;">
+                Join 1000+ users who trust Elite Store
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center reveal" style="transition-delay: 0.2s;">
+                <a href="https://t.me/Elite_Store_69" target="_blank" class="bg-warning text-emerald-dark px-10 py-5 rounded-full font-bold text-lg hover:bg-warning-dark transition-all btn-shimmer">
+                    Shop Now →
+                </a>
+                <a href="https://t.me/Elite_Store_69" target="_blank" class="bg-cream/10 backdrop-blur-sm text-cream px-10 py-5 rounded-full font-bold text-lg hover:bg-cream/20 transition-all border-2 border-cream/30">
+                    Contact on Telegram
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-cream-darker py-12 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="font-display text-2xl font-bold text-emerald mb-4">Elite Store</div>
+            <p class="text-emerald-dark/60 font-sans text-sm mb-4">
+                Premium software at unbeatable prices
+            </p>
+            <p class="text-emerald-dark/60 font-mono text-sm mb-8">
+                📱 <a href="https://t.me/Elite_Store_69" target="_blank" class="hover:text-emerald transition-colors">@Elite_Store_69</a>
+            </p>
+            <div class="border-t border-emerald/10 pt-6">
+                <p class="text-emerald-dark/60 font-mono text-sm">
+                    © 2025 Elite Store. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // 60fps Auto Scroll for Hero Cards
+        let heroTargetScroll = 0;
+        let heroCurrentScroll = 0;
+        
+        const heroScrollContainer = document.getElementById('heroScrollContainer');
+        const heroScrollCards = document.getElementById('heroScrollCards');
+        
+        if (heroScrollContainer && heroScrollCards) {
+            const heroMaxScroll = heroScrollCards.scrollWidth - heroScrollContainer.clientWidth;
+            
+            function updateHeroScroll() {
+                const containerRect = heroScrollContainer.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                
+                if (containerRect.top < windowHeight && containerRect.bottom > 0) {
+                    const scrollPercentage = Math.max(0, Math.min(1, 
+                        (windowHeight - containerRect.top) / (windowHeight + containerRect.height)
+                    ));
+                    heroTargetScroll = -scrollPercentage * heroMaxScroll;
+                }
+                
+                heroCurrentScroll += (heroTargetScroll - heroCurrentScroll) * 0.1;
+                heroScrollCards.style.transform = `translateX(${heroCurrentScroll}px)`;
+                
+                requestAnimationFrame(updateHeroScroll);
+            }
+            
+            requestAnimationFrame(updateHeroScroll);
+        }
+        
+        // Reveal animations
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+        
+        // Smooth scroll for anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
